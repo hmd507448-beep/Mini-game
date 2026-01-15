@@ -1,0 +1,3832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>EarnMaster Pro - Complete System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            max-width: 100%;
+            width: 100%;
+            margin: 0 auto;
+            min-height: 100vh;
+            border-radius: 0;
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                max-width: 400px;
+                width: 90%;
+                margin: 20px auto;
+                min-height: auto;
+                border-radius: 20px;
+                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            }
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 0 10px;
+        }
+
+        .logo h1 {
+            color: #333;
+            font-size: 28px;
+            word-wrap: break-word;
+        }
+
+        .logo span {
+            color: #667eea;
+        }
+
+        .logo p {
+            color: #666;
+            margin-top: 5px;
+            font-size: 14px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 14px 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: 0.3s;
+            -webkit-appearance: none;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            border-color: #667eea;
+            outline: none;
+        }
+
+        .gender-options {
+            display: flex;
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .gender-option {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .gender-option.selected {
+            border-color: #667eea;
+            background: #f0f7ff;
+        }
+
+        .gender-icon {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .male { color: #2196F3; }
+        .female { color: #E91E63; }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 16px;
+            width: 100%;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: opacity 0.3s;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .link {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+            padding: 0 10px;
+        }
+
+        .link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-home {
+            text-align: center;
+            margin-top: 15px;
+            padding: 0 10px;
+        }
+
+        .back-home a {
+            color: #666;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 14px;
+        }
+
+        .message {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: none;
+            font-size: 14px;
+        }
+
+        .error {
+            background: #fee;
+            color: #c33;
+            border-left: 4px solid #c33;
+        }
+
+        .success {
+            background: #efe;
+            color: #393;
+            border-left: 4px solid #393;
+        }
+
+        .top-nav {
+            background: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: 70px;
+        }
+
+        .menu-icon {
+            font-size: 24px;
+            color: #667eea;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .points-display {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .slide-menu {
+            position: fixed;
+            top: 0;
+            left: -280px;
+            width: 280px;
+            height: 100vh;
+            background: white;
+            box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+            transition: left 0.3s ease;
+            z-index: 1001;
+            padding-top: 70px;
+            overflow-y: auto;
+        }
+
+        .slide-menu.active {
+            left: 0;
+        }
+
+        .menu-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+        }
+
+        .menu-overlay.active {
+            display: block;
+        }
+
+        .menu-header {
+            text-align: center;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .profile-pic {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: #667eea;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin: 0 auto 15px;
+            overflow: hidden;
+        }
+
+        .profile-pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .menu-items {
+            list-style: none;
+            padding: 20px 0;
+        }
+
+        .menu-items li {
+            border-bottom: 1px solid #f5f5f5;
+        }
+
+        .menu-items li a {
+            display: flex;
+            align-items: center;
+            padding: 15px 25px;
+            color: #333;
+            text-decoration: none;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .menu-items li a:active {
+            background: #f8f9fa;
+        }
+
+        .menu-items li a i {
+            margin-right: 15px;
+            width: 20px;
+        }
+
+        .notice-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .notice-content {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 320px;
+            max-height: 70vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .notice-content h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .notice-content p {
+            color: #666;
+            line-height: 1.5;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .close-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            font-size: 14px;
+        }
+
+        .close-btn:active {
+            transform: scale(0.98);
+        }
+
+        .dashboard-container {
+            margin-top: 70px;
+            padding: 20px;
+            min-height: calc(100vh - 70px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .section-title {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 20px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+            padding: 0 5px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 350px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .feature-box {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #eee;
+        }
+
+        .feature-box:active {
+            transform: translateY(-2px);
+        }
+
+        .feature-icon {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            color: white;
+            font-size: 20px;
+        }
+
+        .feature-box h4 {
+            margin: 8px 0 5px;
+            color: #333;
+            font-size: 16px;
+        }
+
+        .feature-box p {
+            color: #666;
+            font-size: 13px;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .badge {
+            background: #f0f7ff;
+            color: #667eea;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .feature-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 8px;
+            width: 100%;
+            font-size: 14px;
+            transition: opacity 0.3s;
+        }
+
+        .feature-btn:active {
+            transform: scale(0.98);
+        }
+
+        .feature-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .join-us-box {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #eee;
+        }
+
+        .join-us-icon {
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            color: white;
+            font-size: 20px;
+        }
+
+        .join-us-box h4 {
+            margin: 8px 0 5px;
+            color: #333;
+            font-size: 16px;
+        }
+
+        .join-us-box p {
+            color: #666;
+            font-size: 13px;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .join-us-btn {
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 8px;
+            width: 100%;
+            font-size: 14px;
+        }
+
+        .join-us-btn:active {
+            transform: scale(0.98);
+        }
+
+        .alert-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .alert-content {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 280px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .alert-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .alert-success .alert-icon {
+            color: #4CAF50;
+        }
+
+        .alert-info .alert-icon {
+            color: #2196F3;
+        }
+
+        .alert-content h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .alert-content p {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .alert-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            width: 100%;
+        }
+
+        .alert-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* New CSS for Profile and Settings pages */
+        .profile-container, .settings-container, .referral-container, .leaderboard-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 20px;
+        }
+        
+        .back-btn {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .info-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .info-section {
+            margin-bottom: 25px;
+        }
+        
+        .info-section h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #f0f0f0;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+        
+        .info-label {
+            color: #666;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        .info-value {
+            color: #333;
+            font-weight: bold;
+            font-size: 15px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .stat-box {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-box h4 {
+            color: #667eea;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        
+        .stat-box p {
+            color: #333;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .settings-form {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            border-color: #667eea;
+            outline: none;
+        }
+        
+        .avatar-selection {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .avatar-option {
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .avatar-option.selected {
+            border-color: #667eea;
+            background: #f0f7ff;
+        }
+        
+        .avatar-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-bottom: 5px;
+            object-fit: cover;
+        }
+        
+        .save-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px;
+            width: 100%;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        
+        .save-btn:hover {
+            opacity: 0.9;
+        }
+        
+        /* Exit Confirmation Modal */
+        .exit-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .exit-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            width: 100%;
+            max-width: 300px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .exit-icon {
+            font-size: 60px;
+            color: #f44336;
+            margin-bottom: 20px;
+        }
+        
+        .exit-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .exit-btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .exit-confirm {
+            background: #f44336;
+            color: white;
+        }
+        
+        .exit-cancel {
+            background: #ddd;
+            color: #333;
+        }
+
+        /* Referral link box */
+        .referral-link-box {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            word-break: break-all;
+        }
+
+        /* Ads page styles */
+        .ads-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .ads-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 20px;
+        }
+        
+        .ads-info {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .ads-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .ads-player {
+            background: #000;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+            position: relative;
+            height: 200px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .ads-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #1a1a1a, #2d2d2d);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        
+        .ads-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+            color: #4CAF50;
+        }
+        
+        .ads-timer {
+            font-size: 36px;
+            font-weight: bold;
+            color: #4CAF50;
+            margin: 10px 0;
+        }
+        
+        .ads-progress {
+            width: 90%;
+            height: 8px;
+            background: #444;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+        
+        .ads-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #8BC34A);
+            width: 0%;
+            transition: width 0.3s;
+        }
+        
+        .ads-controls {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+        }
+        
+        .ads-control-btn {
+            background: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .ads-control-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .start-btn {
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+            color: white;
+        }
+        
+        .stop-btn {
+            background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+            color: white;
+        }
+        
+        .auto-mode-btn {
+            background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+            color: white;
+        }
+        
+        .ads-history {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            margin-top: 20px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+        
+        .earnings-summary {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .earnings-amount {
+            font-size: 24px;
+            color: #4CAF50;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .auto-mode-indicator {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: #2196F3;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            animation: pulse 2s infinite;
+            z-index: 100;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.7; }
+            50% { opacity: 1; }
+            100% { opacity: 0.7; }
+        }
+
+        /* Withdraw page styles */
+        .withdraw-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .balance-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .balance-amount {
+            font-size: 36px;
+            color: #667eea;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .balance-text {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .conversion {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+        
+        .conversion p {
+            color: #555;
+            margin: 5px 0;
+            font-size: 14px;
+        }
+        
+        .withdraw-form {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .payment-method {
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .payment-method:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+        
+        .payment-method.selected {
+            border-color: #667eea;
+            background: #f0f7ff;
+        }
+        
+        .payment-icon {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .bkash { color: #E2136E; }
+        .nagad { color: #F8A61C; }
+        .rocket { color: #5D2D91; }
+        
+        .withdraw-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px;
+            width: 100%;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        
+        .withdraw-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .info-box {
+            background: #f0f7ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            color: #555;
+            font-size: 14px;
+        }
+        
+        .success-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .success-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            width: 100%;
+            max-width: 350px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .success-icon {
+            font-size: 60px;
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+
+        /* Scratch card page styles */
+        .scratch-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .scratch-info {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .scratch-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .scratch-card-container {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            margin: 30px auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .scratch-card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .scratch-surface {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #333 25%, #444 25%, #444 50%, #333 50%, #333 75%, #444 75%);
+            background-size: 20px 20px;
+            z-index: 2;
+        }
+        
+        .scratch-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+            padding: 20px;
+        }
+        
+        .prize-amount {
+            font-size: 48px;
+            color: white;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+        }
+        
+        .scratch-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 20px auto;
+            display: block;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        
+        .scratch-instructions {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        /* Spin game page styles */
+        .spin-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .spin-info {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .spin-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 15px 0;
+        }
+        
+        .wheel-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 30px auto;
+        }
+        
+        .wheel {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            position: relative;
+            overflow: hidden;
+            border: 10px solid white;
+            box-shadow: 0 0 30px rgba(0,0,0,0.2);
+            transition: transform 5s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+        }
+        
+        .wheel-item {
+            position: absolute;
+            width: 50%;
+            height: 50%;
+            transform-origin: bottom right;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            transform: rotate(calc(45deg * var(--i)));
+        }
+        
+        .wheel-center {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #667eea;
+            font-weight: bold;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+        
+        .spin-pointer {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 30px;
+            background: #ff5722;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            z-index: 11;
+        }
+        
+        .spin-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 20px auto;
+            display: block;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        
+        .spin-history {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            margin-top: 20px;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+
+        /* Join us page styles - Fixed */
+        .join-us-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .social-container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .social-header {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .bonus-badge {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .social-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .social-card:active {
+            transform: translateY(-3px);
+        }
+        
+        .social-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+        
+        .telegram { color: #0088cc; }
+        .youtube { color: #ff0000; }
+        .facebook { color: #1877f2; }
+        .instagram { color: #e4405f; }
+        .whatsapp { color: #25d366; }
+        .twitter { color: #1da1f2; }
+        
+        .bonus-info {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        /* Telegram bonus section in Join Us page */
+        .telegram-bonus-section {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .telegram-bonus-btn {
+            background: linear-gradient(135deg, #0088cc 0%, #0055cc 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 15px auto;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <!-- Content will be loaded here -->
+    </div>
+
+    <script>
+        // User Management System
+        class UserManager {
+            constructor() {
+                this.currentUser = null;
+                this.users = JSON.parse(localStorage.getItem('earnmaster_users')) || [];
+                this.adsTimer = null;
+                this.adsCount = 0;
+                this.maxAdsPerDay = 70;
+                this.currentPage = 'dashboard';
+                this.pageHistory = [];
+                this.init();
+            }
+
+            init() {
+                // Check if user is logged in
+                const loggedInUser = localStorage.getItem('earnmaster_current_user');
+                if (loggedInUser) {
+                    this.currentUser = JSON.parse(loggedInUser);
+                    this.showDashboard();
+                } else {
+                    this.showLogin();
+                }
+                
+                // Initialize back button handling
+                window.addEventListener('popstate', () => {
+                    this.handleBackButton();
+                });
+            }
+
+            showLogin() {
+                this.currentPage = 'login';
+                this.pageHistory = ['login'];
+                
+                document.getElementById('app').innerHTML = `
+                    <div class="container">
+                        <div class="logo">
+                            <h1>EarnMaster <span>Pro</span></h1>
+                            <p>Login to continue earning</p>
+                        </div>
+                        
+                        <div class="message error" id="errorMessage"></div>
+                        
+                        <form id="loginForm">
+                            <div class="input-group">
+                                <label>Email Address</label>
+                                <input type="email" id="email" placeholder="Enter your email" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Password</label>
+                                <input type="password" id="password" placeholder="Enter password" required>
+                            </div>
+                            <button type="submit" class="btn">Login</button>
+                        </form>
+                        
+                        <div class="link">
+                            Don't have an account? <a href="#" id="showSignup">Sign Up</a>
+                        </div>
+                        
+                        <div class="back-home">
+                            <a href="#" id="showDashboardDemo"><i class="fas fa-home"></i> View Demo</a>
+                        </div>
+                    </div>
+                `;
+
+                document.getElementById('loginForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.login();
+                });
+
+                document.getElementById('showSignup').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.showSignup();
+                });
+
+                document.getElementById('showDashboardDemo').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.showDemoDashboard();
+                });
+            }
+
+            showSignup() {
+                this.currentPage = 'signup';
+                this.pageHistory = ['signup'];
+                
+                document.getElementById('app').innerHTML = `
+                    <div class="container">
+                        <div class="logo">
+                            <h1>EarnMaster <span>Pro</span></h1>
+                            <p>Create your account</p>
+                        </div>
+                        
+                        <div class="message error" id="errorMessage"></div>
+                        <div class="message success" id="successMessage"></div>
+                        
+                        <form id="signupForm">
+                            <div class="input-group">
+                                <label>Full Name</label>
+                                <input type="text" id="name" placeholder="Enter your name" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label>Gender</label>
+                                <div class="gender-options">
+                                    <div class="gender-option" id="maleOption">
+                                        <div class="gender-icon male">
+                                            <i class="fas fa-male"></i>
+                                        </div>
+                                        <div>Male</div>
+                                    </div>
+                                    <div class="gender-option" id="femaleOption">
+                                        <div class="gender-icon female">
+                                            <i class="fas fa-female"></i>
+                                        </div>
+                                        <div>Female</div>
+                                    </div>
+                                </div>
+                                <input type="hidden" id="gender" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label>Email Address</label>
+                                <input type="email" id="email" placeholder="Enter your email" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Password (min 6 characters)</label>
+                                <input type="password" id="password" placeholder="Create password" minlength="6" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Confirm Password</label>
+                                <input type="password" id="confirmPassword" placeholder="Confirm password" required>
+                            </div>
+                            <button type="submit" class="btn">Create Account</button>
+                        </form>
+                        
+                        <div class="link">
+                            Already have an account? <a href="#" id="showLogin">Login</a>
+                        </div>
+                        
+                        <div class="back-home">
+                            <a href="#" id="showDashboardDemo2"><i class="fas fa-home"></i> View Demo</a>
+                        </div>
+                    </div>
+                `;
+
+                // Gender selection
+                const maleOption = document.getElementById('maleOption');
+                const femaleOption = document.getElementById('femaleOption');
+                const genderInput = document.getElementById('gender');
+
+                maleOption.addEventListener('click', () => {
+                    maleOption.classList.add('selected');
+                    femaleOption.classList.remove('selected');
+                    genderInput.value = 'male';
+                });
+
+                femaleOption.addEventListener('click', () => {
+                    femaleOption.classList.add('selected');
+                    maleOption.classList.remove('selected');
+                    genderInput.value = 'female';
+                });
+
+                document.getElementById('signupForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.signup();
+                });
+
+                document.getElementById('showLogin').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.showLogin();
+                });
+
+                document.getElementById('showDashboardDemo2').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.showDemoDashboard();
+                });
+            }
+
+            showDashboard() {
+                this.currentPage = 'dashboard';
+                this.pageHistory = ['dashboard'];
+                
+                // Clear any existing timer
+                if (this.adsTimer) {
+                    clearInterval(this.adsTimer);
+                    this.adsTimer = null;
+                }
+
+                document.getElementById('app').innerHTML = `
+                    <div class="top-nav">
+                        <div class="menu-icon" id="menuToggle">
+                            <i class="fas fa-bars"></i>
+                        </div>
+                        <div class="logo">
+                            <h2>EarnMaster <span>Pro</span></h2>
+                        </div>
+                        <div class="points-display">
+                            <span class="coin-icon">🪙</span>
+                            <span id="userPoints">${this.currentUser.points}</span> Points
+                        </div>
+                    </div>
+
+                    <div class="menu-overlay" id="menuOverlay"></div>
+
+                    <div class="slide-menu" id="slideMenu">
+                        <div class="menu-header">
+                            <div class="profile-pic" id="menuProfilePic">
+                                ${this.currentUser.avatar ? 
+                                    `<img src="${this.currentUser.avatar}" alt="Profile">` : 
+                                    `<i class="fas fa-user"></i>`
+                                }
+                            </div>
+                            <h3 id="userName">${this.currentUser.name}</h3>
+                            <p id="userEmail">${this.currentUser.email}</p>
+                        </div>
+                        <ul class="menu-items">
+                            <li><a href="#" id="profileBtnMenu"><i class="fas fa-user"></i> Profile</a></li>
+                            <li><a href="#" id="withdrawBtnMenu"><i class="fas fa-wallet"></i> Withdraw</a></li>
+                            <li><a href="#" id="referralBtnMenu"><i class="fas fa-user-friends"></i> Refer & Earn</a></li>
+                            <li><a href="#" id="settingsBtnMenu"><i class="fas fa-cog"></i> Settings</a></li>
+                            <li><a href="#" id="leaderboardBtnMenu"><i class="fas fa-trophy"></i> Leaderboard</a></li>
+                            <li><a href="#" id="noticeBtn"><i class="fas fa-bell"></i> Notice</a></li>
+                            <li><a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="notice-modal" id="noticeModal">
+                        <div class="notice-content">
+                            <h3><i class="fas fa-bullhorn"></i> Notice</h3>
+                            <p id="noticeText">Welcome to EarnMaster Pro! Complete tasks daily to earn more points. Current offers: Daily check-in bonus increased to 50 points!</p>
+                            <button class="close-btn" id="closeNotice">Close</button>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-container">
+                        <h3 class="section-title">Daily Earning Tasks</h3>
+                        
+                        <div class="features-grid">
+                            <div class="feature-box" id="dailyCheckinBox">
+                                <div class="feature-icon">
+                                    <i class="fas fa-calendar-check"></i>
+                                </div>
+                                <h4>Daily Check-in</h4>
+                                <p id="checkinStatus">${this.currentUser.lastCheckin === this.getTodayDate() ? 'Already checked in today!' : 'Click to check-in'}</p>
+                                <button class="feature-btn" id="checkinBtn" ${this.currentUser.lastCheckin === this.getTodayDate() ? 'disabled style="opacity:0.5"' : ''}>
+                                    ${this.currentUser.lastCheckin === this.getTodayDate() ? 'Already Checked In' : 'Check In (+50)'}
+                                </button>
+                            </div>
+
+                            <div class="feature-box" id="spinBox">
+                                <div class="feature-icon">
+                                    <i class="fas fa-sync-alt"></i>
+                                </div>
+                                <h4>Spin & Earn</h4>
+                                <p>Spins left: ${this.currentUser.spinsLeft || 50}</p>
+                                <span class="badge">Earn 10-100 Points</span>
+                                <button class="feature-btn" id="spinBtn">Spin Now</button>
+                            </div>
+
+                            <div class="feature-box" id="scratchBox">
+                                <div class="feature-icon">
+                                    <i class="fas fa-gem"></i>
+                                </div>
+                                <h4>Scratch Card</h4>
+                                <p>Cards left: ${this.currentUser.scratchCardsLeft || 50}</p>
+                                <span class="badge">Win 5-30 Points</span>
+                                <button class="feature-btn" id="scratchBtn">Scratch Now</button>
+                            </div>
+
+                            <div class="feature-box" id="adsBox">
+                                <div class="feature-icon">
+                                    <i class="fas fa-tv"></i>
+                                </div>
+                                <h4>Watch Ads</h4>
+                                <p>Ads left: ${this.maxAdsPerDay - (this.currentUser.todayAdsWatched || 0)}</p>
+                                <span class="badge">5 Points/Ad</span>
+                                <button class="feature-btn" id="watchAdBtn">Watch Ad</button>
+                            </div>
+
+                            <div class="feature-box" id="referralBox">
+                                <div class="feature-icon">
+                                    <i class="fas fa-user-friends"></i>
+                                </div>
+                                <h4>Refer & Earn</h4>
+                                <p>Earn 100 points/friend</p>
+                                <span class="badge">Extra 500 Points</span>
+                                <button class="feature-btn" id="referralBtn">Refer Now</button>
+                            </div>
+
+                            <div class="feature-box" id="leaderboardBox">
+                                <div class="feature-icon">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                                <h4>Leaderboard</h4>
+                                <p>Top 100 earners</p>
+                                <span class="badge">Weekly Rank</span>
+                                <button class="feature-btn" id="leaderboardBtn">View Rank</button>
+                            </div>
+
+                            <div class="join-us-box" id="joinUsBox">
+                                <div class="join-us-icon">
+                                    <i class="fas fa-handshake"></i>
+                                </div>
+                                <h4>Join Us</h4>
+                                <p>Become part of our community</p>
+                                <span class="badge" style="background:#e8f5e9;color:#4CAF50;">Special Offer</span>
+                                <button class="join-us-btn" id="joinUsBtn">Join Now</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert-modal" id="alertModal">
+                        <div class="alert-content" id="alertContent">
+                            <div class="alert-icon" id="alertIcon"></div>
+                            <h3 id="alertTitle">Alert</h3>
+                            <p id="alertMessage">Message goes here</p>
+                            <button class="alert-btn" id="closeAlert">OK</button>
+                        </div>
+                    </div>
+
+                    <div class="exit-modal" id="exitModal">
+                        <div class="exit-content">
+                            <div class="exit-icon">🚪</div>
+                            <h3 style="color:#333; margin-bottom:10px;">Exit EarnMaster Pro?</h3>
+                            <p style="color:#666;">Are you sure you want to exit? You'll be logged out.</p>
+                            <div class="exit-buttons">
+                                <button class="exit-btn exit-cancel" id="exitCancel">Cancel</button>
+                                <button class="exit-btn exit-confirm" id="exitConfirm">Exit</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                // Initialize event listeners
+                this.initDashboardEvents();
+            }
+
+            initDashboardEvents() {
+                // Menu toggle with overlay
+                const menuToggle = document.getElementById('menuToggle');
+                const slideMenu = document.getElementById('slideMenu');
+                const menuOverlay = document.getElementById('menuOverlay');
+
+                menuToggle.addEventListener('click', () => {
+                    slideMenu.classList.add('active');
+                    menuOverlay.classList.add('active');
+                });
+
+                menuOverlay.addEventListener('click', () => {
+                    slideMenu.classList.remove('active');
+                    menuOverlay.classList.remove('active');
+                });
+
+                // Profile from menu
+                document.getElementById('profileBtnMenu').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.showProfile();
+                    slideMenu.classList.remove('active');
+                    menuOverlay.classList.remove('active');
+                });
+
+                // Settings from menu
+                document.getElementById('settingsBtnMenu').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.showSettings();
+                    slideMenu.classList.remove('active');
+                    menuOverlay.classList.remove('active');
+                });
+
+                // Referral from menu
+                document.getElementById('referralBtnMenu').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.showReferral();
+                    slideMenu.classList.remove('active');
+                    menuOverlay.classList.remove('active');
+                });
+
+                // Leaderboard from menu
+                document.getElementById('leaderboardBtnMenu').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.showLeaderboard();
+                    slideMenu.classList.remove('active');
+                    menuOverlay.classList.remove('active');
+                });
+
+                // Notice modal
+                document.getElementById('noticeBtn').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    document.getElementById('noticeModal').style.display = 'flex';
+                    slideMenu.classList.remove('active');
+                    menuOverlay.classList.remove('active');
+                });
+
+                document.getElementById('closeNotice').addEventListener('click', () => {
+                    document.getElementById('noticeModal').style.display = 'none';
+                });
+
+                // Withdraw from menu
+                document.getElementById('withdrawBtnMenu').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.showWithdraw();
+                    slideMenu.classList.remove('active');
+                    menuOverlay.classList.remove('active');
+                });
+
+                // Logout
+                document.getElementById('logoutBtn').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.logout();
+                    slideMenu.classList.remove('active');
+                    menuOverlay.classList.remove('active');
+                });
+
+                // Check-in
+                document.getElementById('checkinBtn').addEventListener('click', () => {
+                    this.dailyCheckin();
+                });
+
+                // Other features
+                document.getElementById('spinBtn').addEventListener('click', () => {
+                    this.showSpinGame();
+                });
+
+                document.getElementById('scratchBtn').addEventListener('click', () => {
+                    this.showScratchCardGame();
+                });
+
+                document.getElementById('watchAdBtn').addEventListener('click', () => {
+                    this.showWatchAds();
+                });
+
+                document.getElementById('referralBtn').addEventListener('click', () => {
+                    this.showReferral();
+                });
+
+                document.getElementById('leaderboardBtn').addEventListener('click', () => {
+                    this.showLeaderboard();
+                });
+
+                document.getElementById('joinUsBtn').addEventListener('click', () => {
+                    this.showJoinUs();
+                });
+
+                // Alert modal
+                document.getElementById('closeAlert').addEventListener('click', () => {
+                    document.getElementById('alertModal').style.display = 'none';
+                });
+
+                // Exit modal
+                document.getElementById('exitCancel').addEventListener('click', () => {
+                    document.getElementById('exitModal').style.display = 'none';
+                });
+
+                document.getElementById('exitConfirm').addEventListener('click', () => {
+                    document.getElementById('exitModal').style.display = 'none';
+                    this.logout();
+                });
+
+                // Close modals when clicking outside
+                document.getElementById('noticeModal').addEventListener('click', (e) => {
+                    if (e.target === document.getElementById('noticeModal')) {
+                        document.getElementById('noticeModal').style.display = 'none';
+                    }
+                });
+
+                document.getElementById('alertModal').addEventListener('click', (e) => {
+                    if (e.target === document.getElementById('alertModal')) {
+                        document.getElementById('alertModal').style.display = 'none';
+                    }
+                });
+
+                document.getElementById('exitModal').addEventListener('click', (e) => {
+                    if (e.target === document.getElementById('exitModal')) {
+                        document.getElementById('exitModal').style.display = 'none';
+                    }
+                });
+
+                // Double click exit on dashboard
+                const dashboard = document.querySelector('.dashboard-container');
+                let lastClick = 0;
+                dashboard.addEventListener('click', () => {
+                    const now = Date.now();
+                    if (now - lastClick < 500) {
+                        document.getElementById('exitModal').style.display = 'flex';
+                    }
+                    lastClick = now;
+                });
+            }
+
+            showProfile() {
+                this.currentPage = 'profile';
+                this.pageHistory.push('profile');
+                
+                // Calculate user stats
+                const registrationDate = this.currentUser.registrationDate || new Date().toISOString().split('T')[0];
+                const totalEarnings = this.currentUser.points + (this.currentUser.totalWithdrawn || 0);
+                const totalWithdrawn = this.currentUser.totalWithdrawn || 0;
+                const totalAdsWatched = this.currentUser.totalAdsWatched || this.currentUser.todayAdsWatched || 0;
+
+                document.getElementById('app').innerHTML = `
+                    <div class="profile-container">
+                        <div class="page-header">
+                            <button class="back-btn" id="backToDashboardFromProfile">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </button>
+                            <div class="points-display">
+                                <span class="coin-icon">🪙</span>
+                                <span>${this.currentUser.points}</span> Points
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <div class="info-section">
+                                <h3><i class="fas fa-user-circle"></i> Personal Information</h3>
+                                <div class="info-row">
+                                    <span class="info-label">Full Name:</span>
+                                    <span class="info-value">${this.currentUser.name}</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">Gender:</span>
+                                    <span class="info-value">${this.currentUser.gender === 'male' ? 'Male 👨' : 'Female 👩'}</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">Email Address:</span>
+                                    <span class="info-value">${this.currentUser.email}</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">Registration Date:</span>
+                                    <span class="info-value">${registrationDate}</span>
+                                </div>
+                            </div>
+
+                            <div class="info-section">
+                                <h3><i class="fas fa-chart-line"></i> Account Statistics</h3>
+                                <div class="stats-grid">
+                                    <div class="stat-box">
+                                        <h4>Current Balance</h4>
+                                        <p>${this.currentUser.points} Pts</p>
+                                    </div>
+                                    <div class="stat-box">
+                                        <h4>Total Earned</h4>
+                                        <p>${totalEarnings} Pts</p>
+                                    </div>
+                                    <div class="stat-box">
+                                        <h4>Total Withdrawn</h4>
+                                        <p>${totalWithdrawn} Pts</p>
+                                    </div>
+                                    <div class="stat-box">
+                                        <h4>Ads Watched</h4>
+                                        <p>${totalAdsWatched}</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="info-section">
+                                <h3><i class="fas fa-gamepad"></i> Game Stats</h3>
+                                <div class="info-row">
+                                    <span class="info-label">Spins Left:</span>
+                                    <span class="info-value">${this.currentUser.spinsLeft || 50}</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">Scratch Cards Left:</span>
+                                    <span class="info-value">${this.currentUser.scratchCardsLeft || 50}</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">Last Spin Win:</span>
+                                    <span class="info-value">${this.currentUser.lastSpinWin || 0} Points</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">Last Scratch Win:</span>
+                                    <span class="info-value">${this.currentUser.lastScratchWin || 0} Points</span>
+                                </div>
+                            </div>
+
+                            <div class="info-section">
+                                <h3><i class="fas fa-calendar-check"></i> Daily Status</h3>
+                                <div class="info-row">
+                                    <span class="info-label">Today's Check-in:</span>
+                                    <span class="info-value" style="color:${this.currentUser.lastCheckin === this.getTodayDate() ? '#4CAF50' : '#f44336'}">
+                                        ${this.currentUser.lastCheckin === this.getTodayDate() ? '✅ Completed' : '❌ Pending'}
+                                    </span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">Ads Watched Today:</span>
+                                    <span class="info-value">${this.currentUser.todayAdsWatched || 0}/70</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                // Back button
+                document.getElementById('backToDashboardFromProfile').addEventListener('click', () => {
+                    this.pageHistory.pop();
+                    this.showDashboard();
+                });
+            }
+
+            showSettings() {
+                this.currentPage = 'settings';
+                this.pageHistory.push('settings');
+
+                // Avatar options based on gender
+                const maleAvatars = [
+                    'https://api.dicebear.com/7.x/avataaars/svg?seed=John&hair=shortHair&hairColor=black',
+                    'https://api.dicebear.com/7.x/avataaars/svg?seed=Mike&hair=shortHair&hairColor=brown',
+                    'https://api.dicebear.com/7.x/avataaars/svg?seed=David&hair=shortHair&hairColor=blonde'
+                ];
+                
+                const femaleAvatars = [
+                    'https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah&hair=longHair&hairColor=black',
+                    'https://api.dicebear.com/7.x/avataaars/svg?seed=Emma&hair=longHair&hairColor=brown',
+                    'https://api.dicebear.com/7.x/avataaars/svg?seed=Lisa&hair=longHair&hairColor=blonde'
+                ];
+                
+                const avatars = this.currentUser.gender === 'male' ? maleAvatars : femaleAvatars;
+
+                document.getElementById('app').innerHTML = `
+                    <div class="settings-container">
+                        <div class="page-header">
+                            <button class="back-btn" id="backToDashboardFromSettings">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </button>
+                            <div class="points-display">
+                                <span class="coin-icon">🪙</span>
+                                <span>${this.currentUser.points}</span> Points
+                            </div>
+                        </div>
+
+                        <div class="settings-form">
+                            <form id="settingsForm">
+                                <div class="info-section">
+                                    <h3><i class="fas fa-user-edit"></i> Edit Profile Information</h3>
+                                    
+                                    <div class="form-group">
+                                        <label>Full Name</label>
+                                        <input type="text" id="editName" value="${this.currentUser.name}" placeholder="Enter your name">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label>Gender</label>
+                                        <select id="editGender">
+                                            <option value="male" ${this.currentUser.gender === 'male' ? 'selected' : ''}>Male</option>
+                                            <option value="female" ${this.currentUser.gender === 'female' ? 'selected' : ''}>Female</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label>Select Avatar</label>
+                                        <div class="avatar-selection" id="avatarSelection">
+                                            ${avatars.map((avatar, index) => `
+                                                <div class="avatar-option ${this.currentUser.avatar === avatar ? 'selected' : ''}" data-avatar="${avatar}">
+                                                    <img src="${avatar}" class="avatar-img" alt="Avatar ${index + 1}">
+                                                    <div>Avatar ${index + 1}</div>
+                                                </div>
+                                            `).join('')}
+                                        </div>
+                                        <input type="hidden" id="selectedAvatar" value="${this.currentUser.avatar || avatars[0]}">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label>Email Address</label>
+                                        <input type="email" id="editEmail" value="${this.currentUser.email}" placeholder="Enter your email">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label>Current Password (for verification)</label>
+                                        <input type="password" id="currentPassword" placeholder="Enter current password">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label>New Password (leave empty if not changing)</label>
+                                        <input type="password" id="newPassword" placeholder="Enter new password">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label>Confirm New Password</label>
+                                        <input type="password" id="confirmNewPassword" placeholder="Confirm new password">
+                                    </div>
+                                    
+                                    <button type="submit" class="save-btn">Save Changes</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                `;
+
+                // Back button
+                document.getElementById('backToDashboardFromSettings').addEventListener('click', () => {
+                    this.pageHistory.pop();
+                    this.showDashboard();
+                });
+
+                // Avatar selection
+                const avatarOptions = document.querySelectorAll('.avatar-option');
+                const selectedAvatarInput = document.getElementById('selectedAvatar');
+                
+                avatarOptions.forEach(option => {
+                    option.addEventListener('click', () => {
+                        avatarOptions.forEach(opt => opt.classList.remove('selected'));
+                        option.classList.add('selected');
+                        selectedAvatarInput.value = option.dataset.avatar;
+                    });
+                });
+
+                // Gender change - reload avatars
+                document.getElementById('editGender').addEventListener('change', (e) => {
+                    const newGender = e.target.value;
+                    const newAvatars = newGender === 'male' ? maleAvatars : femaleAvatars;
+                    
+                    document.getElementById('avatarSelection').innerHTML = newAvatars.map((avatar, index) => `
+                        <div class="avatar-option" data-avatar="${avatar}">
+                            <img src="${avatar}" class="avatar-img" alt="Avatar ${index + 1}">
+                            <div>Avatar ${index + 1}</div>
+                        </div>
+                    `).join('');
+                    
+                    // Reset avatar selection
+                    selectedAvatarInput.value = newAvatars[0];
+                    
+                    // Re-attach event listeners
+                    document.querySelectorAll('.avatar-option').forEach(option => {
+                        option.addEventListener('click', () => {
+                            document.querySelectorAll('.avatar-option').forEach(opt => opt.classList.remove('selected'));
+                            option.classList.add('selected');
+                            selectedAvatarInput.value = option.dataset.avatar;
+                        });
+                    });
+                });
+
+                // Save changes
+                document.getElementById('settingsForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.saveSettings();
+                });
+            }
+
+            saveSettings() {
+                const name = document.getElementById('editName').value.trim();
+                const gender = document.getElementById('editGender').value;
+                const email = document.getElementById('editEmail').value.trim();
+                const currentPassword = document.getElementById('currentPassword').value;
+                const newPassword = document.getElementById('newPassword').value;
+                const confirmNewPassword = document.getElementById('confirmNewPassword').value;
+                const avatar = document.getElementById('selectedAvatar').value;
+
+                // Verify current password
+                if (currentPassword !== this.currentUser.password) {
+                    this.showAlert('Error', 'Current password is incorrect!', 'error');
+                    return;
+                }
+
+                // Check if email is already taken by another user
+                if (email !== this.currentUser.email) {
+                    const emailExists = this.users.some(user => user.email === email && user.email !== this.currentUser.email);
+                    if (emailExists) {
+                        this.showAlert('Error', 'Email already registered by another user!', 'error');
+                        return;
+                    }
+                }
+
+                // Check if changing password
+                if (newPassword) {
+                    if (newPassword !== confirmNewPassword) {
+                        this.showAlert('Error', 'New passwords do not match!', 'error');
+                        return;
+                    }
+                    if (newPassword.length < 6) {
+                        this.showAlert('Error', 'New password must be at least 6 characters!', 'error');
+                        return;
+                    }
+                    this.currentUser.password = newPassword;
+                }
+
+                // Update user info
+                this.currentUser.name = name;
+                this.currentUser.gender = gender;
+                this.currentUser.email = email;
+                this.currentUser.avatar = avatar;
+
+                // Update in users array
+                const index = this.users.findIndex(u => u.email === this.currentUser.email);
+                if (index !== -1) {
+                    this.users[index] = this.currentUser;
+                    localStorage.setItem('earnmaster_users', JSON.stringify(this.users));
+                    localStorage.setItem('earnmaster_current_user', JSON.stringify(this.currentUser));
+                }
+
+                this.showAlert('Success', 'Profile updated successfully!', 'success');
+                
+                // Go back to dashboard after 2 seconds
+                setTimeout(() => {
+                    this.pageHistory.pop();
+                    this.showDashboard();
+                }, 2000);
+            }
+
+            showReferral() {
+                this.currentPage = 'referral';
+                this.pageHistory.push('referral');
+                
+                const referralLink = `https://earnmaster.com/ref/${this.currentUser.email}`;
+                const totalReferrals = this.currentUser.referrals ? this.currentUser.referrals.length : 0;
+                const bonusEligible = totalReferrals >= 5 && !this.currentUser.referralBonusClaimed;
+                const earnedFromReferrals = totalReferrals * 100;
+                const bonusEarned = this.currentUser.referralBonusClaimed ? 500 : 0;
+
+                document.getElementById('app').innerHTML = `
+                    <div class="referral-container">
+                        <div class="page-header">
+                            <button class="back-btn" id="backToDashboardFromReferral">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </button>
+                            <div class="points-display">
+                                <span class="coin-icon">🪙</span>
+                                <span>${this.currentUser.points}</span> Points
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <div class="info-section">
+                                <h3><i class="fas fa-share-alt"></i> Refer & Earn</h3>
+                                <p style="color:#666; margin-bottom:15px;">Share your referral link and earn 100 points for each friend who joins! Get 500 points bonus for every 5 referrals.</p>
+                                
+                                <div class="referral-link-box">
+                                    <strong>Your Referral Link:</strong><br>
+                                    <span id="referralLinkText">${referralLink}</span>
+                                </div>
+                                
+                                <button class="save-btn" id="copyReferralBtn" style="margin-bottom:20px;">
+                                    <i class="fas fa-copy"></i> Copy Link
+                                </button>
+                                
+                                <div class="stats-grid">
+                                    <div class="stat-box">
+                                        <h4>Total Referrals</h4>
+                                        <p>${totalReferrals}</p>
+                                    </div>
+                                    <div class="stat-box">
+                                        <h4>Earned from Referrals</h4>
+                                        <p>${earnedFromReferrals} Pts</p>
+                                    </div>
+                                    <div class="stat-box">
+                                        <h4>Bonus Earned</h4>
+                                        <p>${bonusEarned} Pts</p>
+                                    </div>
+                                    <div class="stat-box">
+                                        <h4>Next Bonus</h4>
+                                        <p>${bonusEligible ? 'Ready!' : `${5 - (totalReferrals % 5)} more`}</p>
+                                    </div>
+                                </div>
+                                
+                                ${bonusEligible ? `
+                                <div style="background:#e8f5e9; padding:15px; border-radius:10px; margin-top:15px; text-align:center;">
+                                    <h4 style="color:#4CAF50; margin-bottom:10px;">🎉 Bonus Available!</h4>
+                                    <p style="color:#666;">You have referred ${totalReferrals} friends! Claim your 500 points bonus!</p>
+                                    <button class="save-btn" id="claimBonusBtn" style="background:#4CAF50; margin-top:10px;">
+                                        <i class="fas fa-gift"></i> Claim 500 Points Bonus
+                                    </button>
+                                </div>
+                                ` : ''}
+                            </div>
+
+                            <div class="info-section">
+                                <h3><i class="fas fa-history"></i> Referral History</h3>
+                                ${this.currentUser.referrals && this.currentUser.referrals.length > 0 ? 
+                                    `<div style="max-height:200px; overflow-y:auto;">
+                                        ${this.currentUser.referrals.map((ref, index) => `
+                                            <div class="info-row">
+                                                <span class="info-label">${index + 1}. ${ref.name}</span>
+                                                <span class="info-value" style="color:#4CAF50;">+100 Pts</span>
+                                            </div>
+                                        `).join('')}
+                                    </div>` :
+                                    `<p style="color:#999; text-align:center; padding:20px;">No referrals yet. Share your link to earn!</p>`
+                                }
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                // Back button
+                document.getElementById('backToDashboardFromReferral').addEventListener('click', () => {
+                    this.pageHistory.pop();
+                    this.showDashboard();
+                });
+
+                // Copy referral link
+                document.getElementById('copyReferralBtn').addEventListener('click', () => {
+                    navigator.clipboard.writeText(referralLink).then(() => {
+                        this.showAlert('Copied!', 'Referral link copied to clipboard!', 'success');
+                    });
+                });
+
+                // Claim bonus button
+                if (bonusEligible) {
+                    document.getElementById('claimBonusBtn').addEventListener('click', () => {
+                        this.claimReferralBonus();
+                    });
+                }
+            }
+
+            claimReferralBonus() {
+                this.currentUser.points += 500;
+                this.currentUser.referralBonusClaimed = true;
+                this.updateUser();
+                
+                this.showAlert('Bonus Claimed!', '🎉 You received 500 points bonus!', 'success');
+                setTimeout(() => {
+                    this.showReferral();
+                }, 1500);
+            }
+
+            showLeaderboard() {
+                this.currentPage = 'leaderboard';
+                this.pageHistory.push('leaderboard');
+                
+                // Get leaderboard data
+                const leaderboard = this.getLeaderboardData();
+                const userRank = this.getUserRank(leaderboard);
+                const weeklyReset = this.getWeeklyResetDate();
+
+                document.getElementById('app').innerHTML = `
+                    <div class="leaderboard-container">
+                        <div class="page-header">
+                            <button class="back-btn" id="backToDashboardFromLeaderboard">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </button>
+                            <div class="points-display">
+                                <span class="coin-icon">🪙</span>
+                                <span>${this.currentUser.points}</span> Points
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <div class="info-section">
+                                <h3><i class="fas fa-trophy"></i> Weekly Leaderboard</h3>
+                                <p style="color:#666; margin-bottom:15px;">Top 100 earners this week. Resets every Monday.</p>
+                                
+                                <div class="stats-grid">
+                                    <div class="stat-box">
+                                        <h4>Your Rank</h4>
+                                        <p>#${userRank}</p>
+                                    </div>
+                                    <div class="stat-box">
+                                        <h4>Your Points</h4>
+                                        <p>${this.currentUser.points}</p>
+                                    </div>
+                                    <div class="stat-box">
+                                        <h4>Total Players</h4>
+                                        <p>${this.users.length}</p>
+                                    </div>
+                                    <div class="stat-box">
+                                        <h4>Reset In</h4>
+                                        <p>${weeklyReset}</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="info-section">
+                                <h3><i class="fas fa-crown"></i> Top Earners</h3>
+                                <div style="max-height:300px; overflow-y:auto;">
+                                    <div style="display:flex; background:#f8f9fa; padding:10px 15px; border-radius:8px; margin-bottom:10px; font-weight:bold;">
+                                        <div style="flex:1; text-align:center;">Rank</div>
+                                        <div style="flex:3;">Player</div>
+                                        <div style="flex:2; text-align:center;">Points</div>
+                                    </div>
+                                    
+                                    ${leaderboard.slice(0, 100).map((user, index) => `
+                                        <div class="info-row" style="background:${user.email === this.currentUser.email ? '#f0f7ff' : 'white'};">
+                                            <div style="flex:1; text-align:center; font-weight:bold; color:${index < 3 ? '#FFD700' : '#666'}">
+                                                ${index + 1}
+                                                ${index === 0 ? '👑' : index === 1 ? '🥈' : index === 2 ? '🥉' : ''}
+                                            </div>
+                                            <div style="flex:3; display:flex; align-items:center;">
+                                                <div style="width:30px; height:30px; background:#667eea; border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; margin-right:10px;">
+                                                    ${user.name.charAt(0).toUpperCase()}
+                                                </div>
+                                                ${user.name}
+                                                ${user.email === this.currentUser.email ? '<span style="color:#667eea; margin-left:10px;">(You)</span>' : ''}
+                                            </div>
+                                            <div style="flex:2; text-align:center; font-weight:bold; color:#4CAF50;">
+                                                ${user.points} Pts
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                // Back button
+                document.getElementById('backToDashboardFromLeaderboard').addEventListener('click', () => {
+                    this.pageHistory.pop();
+                    this.showDashboard();
+                });
+            }
+
+            getLeaderboardData() {
+                // Sort users by points (descending)
+                return [...this.users].sort((a, b) => b.points - a.points);
+            }
+
+            getUserRank(leaderboard) {
+                const index = leaderboard.findIndex(user => user.email === this.currentUser.email);
+                return index !== -1 ? index + 1 : leaderboard.length + 1;
+            }
+
+            getWeeklyResetDate() {
+                const now = new Date();
+                const daysUntilMonday = (7 - now.getDay() + 1) % 7;
+                const nextMonday = new Date(now);
+                nextMonday.setDate(now.getDate() + daysUntilMonday);
+                nextMonday.setHours(0, 0, 0, 0);
+                
+                const diffMs = nextMonday - now;
+                const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+                const diffHours = Math.floor((diffMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                
+                if (diffDays > 0) {
+                    return `${diffDays}d ${diffHours}h`;
+                } else {
+                    return `${diffHours}h`;
+                }
+            }
+
+            showJoinUs() {
+                this.currentPage = 'join';
+                this.pageHistory.push('join');
+
+                document.getElementById('app').innerHTML = `
+                    <div class="join-us-container">
+                        <div class="join-us-header">
+                            <button class="back-btn" id="backToDashboardFromJoinUs">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </button>
+                            <div class="points-display">
+                                <span class="coin-icon">🪙</span>
+                                <span>${this.currentUser.points}</span> Points
+                            </div>
+                        </div>
+
+                        <div class="social-container">
+                            <div class="social-header">
+                                <h3>📱 Join Our Community</h3>
+                                <p>Follow us on social media and stay updated!</p>
+                                <div class="bonus-badge">Special Rewards for Active Members</div>
+                            </div>
+                            
+                            <div class="social-grid">
+                                <div class="social-card" id="telegramCard">
+                                    <div class="social-icon telegram">
+                                        <i class="fab fa-telegram"></i>
+                                    </div>
+                                    <h4>Telegram</h4>
+                                    <p>Join our channel</p>
+                                </div>
+                                
+                                <div class="social-card" onclick="window.open('https://youtube.com/earnmaster', '_blank')">
+                                    <div class="social-icon youtube">
+                                        <i class="fab fa-youtube"></i>
+                                    </div>
+                                    <h4>YouTube</h4>
+                                    <p>Subscribe & watch</p>
+                                </div>
+                                
+                                <div class="social-card" onclick="window.open('https://facebook.com/earnmaster', '_blank')">
+                                    <div class="social-icon facebook">
+                                        <i class="fab fa-facebook"></i>
+                                    </div>
+                                    <h4>Facebook</h4>
+                                    <p>Like our page</p>
+                                </div>
+                                
+                                <div class="social-card" onclick="window.open('https://instagram.com/earnmaster', '_blank')">
+                                    <div class="social-icon instagram">
+                                        <i class="fab fa-instagram"></i>
+                                    </div>
+                                    <h4>Instagram</h4>
+                                    <p>Follow us</p>
+                                </div>
+                            </div>
+                            
+                            <div class="telegram-bonus-section">
+                                <h4><i class="fab fa-telegram"></i> Telegram Channel Bonus</h4>
+                                <p>Join our Telegram channel and get 100 points bonus (one-time only)!</p>
+                                <button class="telegram-bonus-btn" id="telegramBonusBtn">
+                                    <i class="fab fa-telegram"></i> Join Channel & Get 100 Points
+                                </button>
+                                <p style="color:#666; font-size:14px; margin-top:10px;">
+                                    ${this.currentUser.telegramBonusClaimed ? '✅ You have already claimed this bonus!' : 'Click above button to join and claim bonus'}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                // Telegram bonus button
+                document.getElementById('telegramBonusBtn').addEventListener('click', () => {
+                    this.claimTelegramBonus();
+                });
+
+                // Other social cards
+                document.getElementById('telegramCard').addEventListener('click', () => {
+                    window.open('https://t.me/moneyhunterwild', '_blank');
+                });
+
+                // Back button
+                document.getElementById('backToDashboardFromJoinUs').addEventListener('click', () => {
+                    this.pageHistory.pop();
+                    this.showDashboard();
+                });
+            }
+
+            claimTelegramBonus() {
+                if (this.currentUser.telegramBonusClaimed) {
+                    this.showAlert('Already Claimed', 'You have already claimed the Telegram channel bonus!', 'info');
+                    return;
+                }
+
+                // Open Telegram channel
+                window.open('https://t.me/moneyhunterwild', '_blank');
+                
+                // Add points after delay
+                setTimeout(() => {
+                    this.currentUser.points += 100;
+                    this.currentUser.telegramBonusClaimed = true;
+                    this.updateUser();
+                    
+                    this.showAlert('Bonus Added!', '🎉 100 points added to your account for joining Telegram channel!', 'success');
+                    
+                    // Update points display
+                    const pointsDisplay = document.getElementById('userPoints');
+                    if (pointsDisplay) {
+                        pointsDisplay.textContent = this.currentUser.points;
+                    }
+                    
+                    // Go back to dashboard
+                    setTimeout(() => {
+                        this.pageHistory.pop();
+                        this.showDashboard();
+                    }, 1500);
+                }, 1000);
+            }
+
+            handleBackButton() {
+                if (this.pageHistory.length > 1) {
+                    this.pageHistory.pop();
+                    const previousPage = this.pageHistory[this.pageHistory.length - 1];
+                    
+                    switch(previousPage) {
+                        case 'dashboard':
+                            this.showDashboard();
+                            break;
+                        case 'profile':
+                            this.showProfile();
+                            break;
+                        case 'settings':
+                            this.showSettings();
+                            break;
+                        case 'referral':
+                            this.showReferral();
+                            break;
+                        case 'leaderboard':
+                            this.showLeaderboard();
+                            break;
+                        case 'withdraw':
+                            this.showWithdraw();
+                            break;
+                        case 'ads':
+                            this.showWatchAds();
+                            break;
+                        case 'spin':
+                            this.showSpinGame();
+                            break;
+                        case 'scratch':
+                            this.showScratchCardGame();
+                            break;
+                        case 'join':
+                            this.showJoinUs();
+                            break;
+                        default:
+                            this.showDashboard();
+                    }
+                } else if (this.pageHistory.length === 1 && this.pageHistory[0] === 'dashboard') {
+                    // Show exit confirmation on dashboard back
+                    document.getElementById('exitModal').style.display = 'flex';
+                }
+            }
+
+            // Fixed Scratch Card Game
+            showScratchCardGame() {
+                this.currentPage = 'scratch';
+                this.pageHistory.push('scratch');
+                
+                document.getElementById('app').innerHTML = `
+                    <div class="scratch-container">
+                        <div class="scratch-header">
+                            <button class="back-btn" id="backToDashboardFromScratch">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </button>
+                            <div class="points-display">
+                                <span class="coin-icon">🪙</span>
+                                <span id="scratchUserPoints">${this.currentUser.points}</span> Points
+                            </div>
+                        </div>
+                        
+                        <div class="scratch-info">
+                            <h3 style="color:#333; margin-bottom:10px;">🎁 Lucky Scratch Card</h3>
+                            <p style="color:#666;">Scratch to reveal your prize! Win 5-30 points!</p>
+                            <div class="scratch-stats">
+                                <div class="stat-box">
+                                    <h4>Cards Left</h4>
+                                    <p id="cardsLeft">${this.currentUser.scratchCardsLeft || 50}</p>
+                                </div>
+                                <div class="stat-box">
+                                    <h4>Last Win</h4                                    <p id="lastScratchWin">${this.currentUser.lastScratchWin || 0} Pts</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="scratch-card-container">
+                            <div class="scratch-card" id="scratchCard">
+                                <div class="scratch-surface" id="scratchSurface"></div>
+                                <div class="scratch-content" id="scratchContent" style="opacity:0;">
+                                    <div class="prize-amount" id="prizeAmount">?</div>
+                                    <div class="prize-text">POINTS</div>
+                                    <div style="color:white; margin-top:10px; font-size:14px;">🎉 Congratulations! 🎉</div>
+                                </div>
+                                <canvas id="scratchCanvas"></canvas>
+                            </div>
+                        </div>
+                        
+                        <button class="scratch-btn" id="startScratchBtn" ${(this.currentUser.scratchCardsLeft || 50) <= 0 ? 'disabled' : ''}>
+                            ${(this.currentUser.scratchCardsLeft || 50) <= 0 ? 'No Cards Left' : 'Start New Card'}
+                        </button>
+                        
+                        <div class="scratch-instructions">
+                            <p><strong>How to play:</strong></p>
+                            <p>1. Click "Start New Card" button</p>
+                            <p>2. Use your finger/mouse to scratch the card</p>
+                            <p>3. Reveal 70% to claim your prize!</p>
+                        </div>
+                    </div>
+                    
+                    <div class="alert-modal" id="scratchResultModal">
+                        <div class="alert-content alert-success">
+                            <div class="alert-icon">
+                                <i class="fas fa-gem"></i>
+                            </div>
+                            <h3 id="scratchResultTitle">Congratulations!</h3>
+                            <p id="scratchResultMessage">You won 15 points!</p>
+                            <button class="alert-btn" id="collectScratchReward">Collect Reward</button>
+                        </div>
+                    </div>
+                `;
+
+                // Back button
+                document.getElementById('backToDashboardFromScratch').addEventListener('click', () => {
+                    this.pageHistory.pop();
+                    this.showDashboard();
+                });
+
+                // Initialize variables
+                let isScratching = false;
+                let hasScratched = false;
+                let prize = 0;
+                let canvas = null;
+                let ctx = null;
+
+                // Start scratch button
+                document.getElementById('startScratchBtn').addEventListener('click', () => {
+                    if ((this.currentUser.scratchCardsLeft || 50) <= 0) {
+                        this.showScratchResult('No Cards Left', 'You have used all your scratch cards!', false);
+                        return;
+                    }
+
+                    // Initialize canvas on first click
+                    if (!canvas) {
+                        canvas = document.getElementById('scratchCanvas');
+                        ctx = canvas.getContext('2d');
+                        canvas.width = 300;
+                        canvas.height = 200;
+                    }
+
+                    // Reset canvas
+                    ctx.fillStyle = '#333';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    ctx.globalCompositeOperation = 'destination-out';
+                    
+                    // Generate random prize (5-30 points)
+                    prize = Math.floor(Math.random() * 26) + 5;
+                    document.getElementById('prizeAmount').textContent = prize;
+                    
+                    // Hide prize initially
+                    document.getElementById('scratchContent').style.opacity = '0';
+                    
+                    // Reset state
+                    hasScratched = false;
+                    isScratching = false;
+                    
+                    // Update button
+                    const scratchBtn = document.getElementById('startScratchBtn');
+                    scratchBtn.textContent = 'Scratch the Card!';
+                    scratchBtn.disabled = true;
+                    
+                    // Remove existing event listeners
+                    canvas.removeEventListener('mousedown', handleMouseDown);
+                    canvas.removeEventListener('touchstart', handleTouchStart);
+                    canvas.removeEventListener('mousemove', handleMouseMove);
+                    canvas.removeEventListener('touchmove', handleTouchMove);
+                    canvas.removeEventListener('mouseup', handleMouseUp);
+                    canvas.removeEventListener('touchend', handleTouchEnd);
+                    
+                    // Add new event listeners
+                    canvas.addEventListener('mousedown', handleMouseDown);
+                    canvas.addEventListener('touchstart', handleTouchStart);
+                    canvas.addEventListener('mousemove', handleMouseMove);
+                    canvas.addEventListener('touchmove', handleTouchMove);
+                    canvas.addEventListener('mouseup', handleMouseUp);
+                    canvas.addEventListener('touchend', handleTouchEnd);
+                });
+
+                // Event handler functions
+                const handleMouseDown = (e) => {
+                    e.preventDefault();
+                    if (!hasScratched) {
+                        isScratching = true;
+                        scratch(e.clientX, e.clientY);
+                    }
+                };
+
+                const handleTouchStart = (e) => {
+                    e.preventDefault();
+                    if (!hasScratched) {
+                        isScratching = true;
+                        const touch = e.touches[0];
+                        scratch(touch.clientX, touch.clientY);
+                    }
+                };
+
+                const handleMouseMove = (e) => {
+                    if (isScratching && !hasScratched) {
+                        scratch(e.clientX, e.clientY);
+                    }
+                };
+
+                const handleTouchMove = (e) => {
+                    if (isScratching && !hasScratched) {
+                        e.preventDefault();
+                        const touch = e.touches[0];
+                        scratch(touch.clientX, touch.clientY);
+                    }
+                };
+
+                const handleMouseUp = () => {
+                    isScratching = false;
+                };
+
+                const handleTouchEnd = () => {
+                    isScratching = false;
+                };
+
+                const scratch = (clientX, clientY) => {
+                    const rect = canvas.getBoundingClientRect();
+                    const x = clientX - rect.left;
+                    const y = clientY - rect.top;
+                    
+                    // Draw circle at touch/mouse position
+                    ctx.beginPath();
+                    ctx.arc(x, y, 20, 0, Math.PI * 2);
+                    ctx.fill();
+                    
+                    // Check if enough is scratched (70%)
+                    checkScratchCompletion();
+                };
+
+                const checkScratchCompletion = () => {
+                    // Get pixel data to calculate scratched percentage
+                    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    const pixels = imageData.data;
+                    let transparentPixels = 0;
+                    
+                    for (let i = 3; i < pixels.length; i += 4) {
+                        if (pixels[i] === 0) {
+                            transparentPixels++;
+                        }
+                    }
+                    
+                    const totalPixels = canvas.width * canvas.height;
+                    const scratchedPercent = (transparentPixels / totalPixels) * 100;
+                    
+                    // If 70% scratched, reveal prize
+                    if (scratchedPercent >= 70 && !hasScratched) {
+                        hasScratched = true;
+                        isScratching = false;
+                        
+                        // Show prize immediately
+                        document.getElementById('scratchContent').style.opacity = '1';
+                        
+                        // Show result after short delay
+                        setTimeout(() => {
+                            this.completeScratchCard(prize);
+                        }, 500);
+                    }
+                };
+
+                // Collect reward button
+                document.getElementById('collectScratchReward').addEventListener('click', () => {
+                    document.getElementById('scratchResultModal').style.display = 'none';
+                    // Re-enable start button
+                    document.getElementById('startScratchBtn').disabled = false;
+                    document.getElementById('startScratchBtn').textContent = 'Start New Card';
+                });
+
+                // Close modal when clicking outside
+                document.getElementById('scratchResultModal').addEventListener('click', (e) => {
+                    if (e.target === document.getElementById('scratchResultModal')) {
+                        document.getElementById('scratchResultModal').style.display = 'none';
+                        // Re-enable start button
+                        document.getElementById('startScratchBtn').disabled = false;
+                        document.getElementById('startScratchBtn').textContent = 'Start New Card';
+                    }
+                });
+            }
+
+            completeScratchCard(prize) {
+                // Update cards left
+                this.currentUser.scratchCardsLeft = (this.currentUser.scratchCardsLeft || 50) - 1;
+                
+                // Add points
+                this.currentUser.points += prize;
+                
+                // Update last win
+                this.currentUser.lastScratchWin = prize;
+                
+                // Add to history
+                const history = this.currentUser.scratchHistory || [];
+                history.unshift({
+                    date: new Date().toLocaleString(),
+                    points: prize
+                });
+                if (history.length > 10) history.pop();
+                this.currentUser.scratchHistory = history;
+                
+                // Save to localStorage
+                this.updateUser();
+                
+                // Update UI
+                document.getElementById('cardsLeft').textContent = this.currentUser.scratchCardsLeft;
+                document.getElementById('lastScratchWin').textContent = prize + ' Pts';
+                document.getElementById('scratchUserPoints').textContent = this.currentUser.points;
+                
+                // Show result
+                this.showScratchResult('Congratulations!', `You won ${prize} points!`, true);
+            }
+
+            showScratchResult(title, message, success) {
+                const modal = document.getElementById('scratchResultModal');
+                const content = modal.querySelector('.alert-content');
+                const icon = modal.querySelector('.alert-icon');
+                const titleEl = document.getElementById('scratchResultTitle');
+                const messageEl = document.getElementById('scratchResultMessage');
+                
+                titleEl.textContent = title;
+                messageEl.textContent = message;
+                
+                if (success) {
+                    content.className = 'alert-content alert-success';
+                    icon.innerHTML = '<i class="fas fa-gem"></i>';
+                } else {
+                    content.className = 'alert-content alert-info';
+                    icon.innerHTML = '<i class="fas fa-info-circle"></i>';
+                }
+                
+                modal.style.display = 'flex';
+            }
+
+            // All other existing methods remain the same (showWatchAds, showWithdraw, showSpinGame, etc.)
+            showWatchAds() {
+                this.currentPage = 'ads';
+                this.pageHistory.push('ads');
+                
+                document.getElementById('app').innerHTML = `
+                    <div class="ads-container">
+                        <div class="ads-header">
+                            <button class="back-btn" id="backToDashboardFromAds">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </button>
+                            <div class="points-display">
+                                <span class="coin-icon">🪙</span>
+                                <span id="adsUserPoints">${this.currentUser.points}</span> Points
+                            </div>
+                        </div>
+                        
+                        <div class="ads-info">
+                            <h3 style="color:#333; margin-bottom:10px;">📺 Watch Ads & Earn</h3>
+                            <p style="color:#666;">Watch ads automatically and earn 5 points per ad!</p>
+                            <div class="ads-stats">
+                                <div class="stat-box">
+                                    <h4>Today's Ads</h4>
+                                    <p id="todayAdsCount">${this.currentUser.todayAdsWatched || 0}/70</p>
+                                </div>
+                                <div class="stat-box">
+                                    <h4>Session Earnings</h4>
+                                    <p id="sessionEarnings">0 Points</p>
+                                </div>
+                                <div class="stat-box">
+                                    <h4>Ad Duration</h4>
+                                    <p id="adDuration">15s</p>
+                                </div>
+                                <div class="stat-box">
+                                    <h4>Next Ad In</h4>
+                                    <p id="nextAdTimer">-</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="autoModeIndicator" class="auto-mode-indicator" style="display: none;">
+                            <i class="fas fa-robot"></i> Auto Mode ON
+                        </div>
+                        
+                        <div class="ads-player">
+                            <div class="ads-placeholder" id="adsPlaceholder">
+                                <div class="ads-icon">
+                                    <i class="fas fa-play-circle"></i>
+                                </div>
+                                <div id="adsStatus">Ready to watch ads</div>
+                                <div class="ads-timer" id="adsTimer">15</div>
+                                <div class="ads-progress">
+                                    <div class="ads-progress-bar" id="adsProgressBar"></div>
+                                </div>
+                                <div id="currentAdInfo">Ad 1/70 • 5 Points</div>
+                            </div>
+                        </div>
+                        
+                        <div class="ads-controls">
+                            <button class="ads-control-btn start-btn" id="startSingleAdBtn">
+                                <i class="fas fa-play"></i> Watch One Ad
+                            </button>
+                            <button class="ads-control-btn auto-mode-btn" id="autoModeBtn">
+                                <i class="fas fa-robot"></i> Auto Mode
+                            </button>
+                            <button class="ads-control-btn stop-btn" id="stopAdsBtn" style="display: none;">
+                                <i class="fas fa-stop"></i> Stop
+                            </button>
+                        </div>
+                        
+                        <div class="earnings-summary">
+                            <h4 style="color:#333; margin-bottom:10px;">💰 Earnings Summary</h4>
+                            <p style="color:#666;">You earn 5 points for every ad watched</p>
+                            <div class="earnings-amount" id="totalEarnings">+0 Points</div>
+                            <p style="color:#666; font-size:12px;">Ads watched today: ${this.currentUser.todayAdsWatched || 0}/70</p>
+                        </div>
+                        
+                        <div class="ads-history">
+                            <h4 style="color:#333; margin-bottom:10px;">📜 Recent Ads</h4>
+                            <div id="adsHistoryList"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="alert-modal" id="adsResultModal">
+                        <div class="alert-content alert-success">
+                            <div class="alert-icon">
+                                <i class="fas fa-coins"></i>
+                            </div>
+                            <h3 id="adsResultTitle">Ad Watched!</h3>
+                            <p id="adsResultMessage">You earned 5 points!</p>
+                            <button class="alert-btn" id="collectAdsReward">Continue</button>
+                        </div>
+                    </div>
+                `;
+
+                // Back button
+                document.getElementById('backToDashboardFromAds').addEventListener('click', () => {
+                    if (this.adsTimer) {
+                        clearInterval(this.adsTimer);
+                        this.adsTimer = null;
+                    }
+                    this.pageHistory.pop();
+                    this.showDashboard();
+                });
+
+                // Initialize ads variables and events (same as before)
+                let isAutoMode = false;
+                let adTimer = null;
+                let currentAdTime = 15;
+                let sessionEarnings = 0;
+                const totalAdsToday = this.currentUser.todayAdsWatched || 0;
+                const maxAdsPerDay = 70;
+
+                document.getElementById('todayAdsCount').textContent = `${totalAdsToday}/${maxAdsPerDay}`;
+
+                document.getElementById('startSingleAdBtn').addEventListener('click', () => {
+                    if (totalAdsToday >= maxAdsPerDay) {
+                        this.showAdsResult('Daily Limit Reached', `You've watched ${maxAdsPerDay} ads today. Come back tomorrow!`, false);
+                        return;
+                    }
+                    
+                    this.startAd(false);
+                });
+
+                document.getElementById('autoModeBtn').addEventListener('click', () => {
+                    if (totalAdsToday >= maxAdsPerDay) {
+                        this.showAdsResult('Daily Limit Reached', `You've watched ${maxAdsPerDay} ads today. Come back tomorrow!`, false);
+                        return;
+                    }
+                    
+                    isAutoMode = !isAutoMode;
+                    
+                    if (isAutoMode) {
+                        document.getElementById('autoModeBtn').innerHTML = '<i class="fas fa-stop"></i> Stop Auto';
+                        document.getElementById('startSingleAdBtn').style.display = 'none';
+                        document.getElementById('autoModeIndicator').style.display = 'flex';
+                        document.getElementById('stopAdsBtn').style.display = 'block';
+                        this.startAd(true);
+                    } else {
+                        this.stopAutoMode();
+                    }
+                });
+
+                document.getElementById('stopAdsBtn').addEventListener('click', () => {
+                    this.stopAutoMode();
+                    if (adTimer) {
+                        clearInterval(adTimer);
+                        adTimer = null;
+                    }
+                    this.updateAdStatus('Stopped', '15', 'Ready to watch ads', 0);
+                });
+
+                document.getElementById('collectAdsReward').addEventListener('click', () => {
+                    document.getElementById('adsResultModal').style.display = 'none';
+                });
+
+                // Close modal when clicking outside
+                document.getElementById('adsResultModal').addEventListener('click', (e) => {
+                    if (e.target === document.getElementById('adsResultModal')) {
+                        document.getElementById('adsResultModal').style.display = 'none';
+                    }
+                });
+            }
+
+            startAd(isAutoMode = false) {
+                // Implementation same as before
+                document.getElementById('startSingleAdBtn').disabled = true;
+                document.getElementById('autoModeBtn').disabled = true;
+                
+                let timeLeft = 15;
+                currentAdTime = timeLeft;
+                
+                this.updateAdStatus('Watching Ad...', timeLeft.toString(), `Ad ${this.adsCount + 1}/70 • 5 Points`, 0);
+                
+                adTimer = setInterval(() => {
+                    timeLeft--;
+                    
+                    const progress = ((15 - timeLeft) / 15) * 100;
+                    this.updateAdStatus('Watching Ad...', timeLeft.toString(), `Ad ${this.adsCount + 1}/70 • 5 Points`, progress);
+                    
+                    document.getElementById('nextAdTimer').textContent = timeLeft + 's';
+                    
+                    if (timeLeft <= 0) {
+                        clearInterval(adTimer);
+                        this.completeAd(isAutoMode);
+                    }
+                }, 1000);
+            }
+
+            updateAdStatus(status, timer, info, progress) {
+                document.getElementById('adsStatus').textContent = status;
+                document.getElementById('adsTimer').textContent = timer;
+                document.getElementById('currentAdInfo').textContent = info;
+                document.getElementById('adsProgressBar').style.width = progress + '%';
+            }
+
+            completeAd(isAutoMode) {
+                this.adsCount++;
+                
+                if (!this.currentUser.todayAdsWatched) {
+                    this.currentUser.todayAdsWatched = 0;
+                }
+                this.currentUser.todayAdsWatched++;
+                
+                const pointsEarned = 5;
+                this.currentUser.points += pointsEarned;
+                
+                const sessionEarningsElement = document.getElementById('sessionEarnings');
+                let sessionEarnings = parseInt(sessionEarningsElement.textContent) || 0;
+                sessionEarnings += pointsEarned;
+                sessionEarningsElement.textContent = sessionEarnings + ' Points';
+                
+                document.getElementById('totalEarnings').textContent = `+${sessionEarnings} Points`;
+                document.getElementById('todayAdsCount').textContent = `${this.currentUser.todayAdsWatched}/70`;
+                document.getElementById('adsUserPoints').textContent = this.currentUser.points;
+                
+                this.updateUser();
+                this.addToAdsHistory(pointsEarned);
+                
+                document.getElementById('startSingleAdBtn').disabled = false;
+                document.getElementById('autoModeBtn').disabled = false;
+                this.updateAdStatus('Ad Completed!', '15', 'Ready for next ad', 100);
+                
+                this.showAdsResult('Ad Watched!', `You earned ${pointsEarned} points!`, true);
+                
+                if (isAutoMode && this.currentUser.todayAdsWatched < 70) {
+                    setTimeout(() => {
+                        this.startAd(true);
+                    }, 2000);
+                } else if (this.currentUser.todayAdsWatched >= 70) {
+                    this.stopAutoMode();
+                    this.showAdsResult('Daily Limit Reached', `You've watched 70 ads today. Come back tomorrow!`, false);
+                }
+            }
+
+            stopAutoMode() {
+                isAutoMode = false;
+                document.getElementById('autoModeBtn').innerHTML = '<i class="fas fa-robot"></i> Auto Mode';
+                document.getElementById('startSingleAdBtn').style.display = 'block';
+                document.getElementById('autoModeIndicator').style.display = 'none';
+                document.getElementById('stopAdsBtn').style.display = 'none';
+                
+                if (adTimer) {
+                    clearInterval(adTimer);
+                    adTimer = null;
+                }
+            }
+
+            addToAdsHistory(points) {
+                const historyList = document.getElementById('adsHistoryList');
+                const historyItem = document.createElement('div');
+                historyItem.className = 'history-item';
+                const now = new Date();
+                const time = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+                
+                historyItem.innerHTML = `
+                    <span>${time} - Ad #${this.adsCount}</span>
+                    <span style="color:#4CAF50; font-weight:bold;">+${points} Pts</span>
+                `;
+                
+                historyList.insertBefore(historyItem, historyList.firstChild);
+                
+                if (historyList.children.length > 10) {
+                    historyList.removeChild(historyList.lastChild);
+                }
+            }
+
+            showAdsResult(title, message, success) {
+                const modal = document.getElementById('adsResultModal');
+                const content = modal.querySelector('.alert-content');
+                const icon = modal.querySelector('.alert-icon');
+                const titleEl = document.getElementById('adsResultTitle');
+                const messageEl = document.getElementById('adsResultMessage');
+                
+                titleEl.textContent = title;
+                messageEl.textContent = message;
+                
+                if (success) {
+                    content.className = 'alert-content alert-success';
+                    icon.innerHTML = '<i class="fas fa-coins"></i>';
+                } else {
+                    content.className = 'alert-content alert-info';
+                    icon.innerHTML = '<i class="fas fa-info-circle"></i>';
+                }
+                
+                modal.style.display = 'flex';
+            }
+
+            showWithdraw() {
+                this.currentPage = 'withdraw';
+                this.pageHistory.push('withdraw');
+                
+                document.getElementById('app').innerHTML = `
+                    <div class="withdraw-container">
+                        <div class="withdraw-header">
+                            <button class="back-btn" id="backToDashboardFromWithdraw">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </button>
+                            <div class="points-display">
+                                <span class="coin-icon">🪙</span>
+                                <span>${this.currentUser.points}</span> Points
+                            </div>
+                        </div>
+
+                        <div class="balance-card">
+                            <h3>💰 Your Balance</h3>
+                            <div class="balance-amount" id="userBalance">${this.currentUser.points}</div>
+                            <p class="balance-text">Points Available for Withdrawal</p>
+                            <div class="conversion">
+                                <p><strong>💵 Conversion Rate:</strong></p>
+                                <p>100 Points = ৳1</p>
+                                <p>1000 Points = ৳10</p>
+                                <p>5000 Points = ৳50</p>
+                            </div>
+                        </div>
+
+                        <div class="withdraw-form">
+                            <form id="withdrawForm">
+                                <div class="form-group">
+                                    <label>Select Payment Method</label>
+                                    <div class="payment-methods">
+                                        <div class="payment-method" data-method="bkash" id="bkashMethod">
+                                            <div class="payment-icon bkash">
+                                                <i class="fas fa-money-bill-wave"></i>
+                                            </div>
+                                            <div style="font-weight: bold; color: #E2136E;">bKash</div>
+                                        </div>
+                                        <div class="payment-method" data-method="nagad" id="nagadMethod">
+                                            <div class="payment-icon nagad">
+                                                <i class="fas fa-wallet"></i>
+                                            </div>
+                                            <div style="font-weight: bold; color: #F8A61C;">Nagad</div>
+                                        </div>
+                                        <div class="payment-method" data-method="rocket" id="rocketMethod">
+                                            <div class="payment-icon rocket">
+                                                <i class="fas fa-rocket"></i>
+                                            </div>
+                                            <div style="font-weight: bold; color: #5D2D91;">Rocket</div>
+                                        </div>
+                                    </div>
+                                    <input type="hidden" id="paymentMethod" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Account Number</label>
+                                    <input type="text" id="accountNumber" placeholder="Enter bKash/Nagad/Rocket number" required>
+                                    <small style="color: #666; display: block; margin-top: 5px;">Example: 01XXXXXXXXX</small>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Withdrawal Amount (Points)</label>
+                                    <input type="range" id="amountRange" min="1000" max="${Math.min(this.currentUser.points, 10000)}" step="100" value="1000">
+                                    <div style="display: flex; justify-content: space-between; margin-top: 10px;">
+                                        <span>1000</span>
+                                        <span id="amountValue">1000</span>
+                                        <span>${Math.min(this.currentUser.points, 10000)}</span>
+                                    </div>
+                                    <small style="color: #666; display: block; margin-top: 5px;">Minimum: 1000 points</small>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>You Will Receive</label>
+                                    <input type="text" id="cashAmount" readonly value="৳10" style="background:#f8f9fa; font-weight:bold; color:#4CAF50; text-align:center;">
+                                </div>
+                                
+                                <button type="submit" class="withdraw-btn" id="submitBtn" ${this.currentUser.points < 1000 ? 'disabled' : ''}>
+                                    ${this.currentUser.points < 1000 ? 'Need ' + (1000 - this.currentUser.points) + ' more points' : 'Request Withdrawal'}
+                                </button>
+                            </form>
+                            
+                            <div class="info-box">
+                                <strong><i class="fas fa-info-circle"></i> Important Notes:</strong>
+                                <ul>
+                                    <li>Minimum withdrawal: 1000 points (৳10)</li>
+                                    <li>Withdrawal processing time: 24-48 hours</li>
+                                    <li>Make sure your account number is correct</li>
+                                    <li>Contact support for any issue: @earnmaster_support</li>
+                                    <li>Your points will be deducted immediately after request</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="success-modal" id="successModal">
+                        <div class="success-content">
+                            <div class="success-icon">✅</div>
+                            <h3>🎉 Withdrawal Request Submitted!</h3>
+                            <p id="successMessage" style="color:#666; margin:15px 0;"></p>
+                            <button class="withdraw-btn" id="goToDashboardBtn" style="margin-top: 20px;">Go to Dashboard</button>
+                        </div>
+                    </div>
+                `;
+
+                // Back button
+                document.getElementById('backToDashboardFromWithdraw').addEventListener('click', () => {
+                    this.pageHistory.pop();
+                    this.showDashboard();
+                });
+
+                // Payment method selection
+                const paymentMethods = document.querySelectorAll('.payment-method');
+                const paymentMethodInput = document.getElementById('paymentMethod');
+                
+                paymentMethods.forEach(method => {
+                    method.addEventListener('click', () => {
+                        paymentMethods.forEach(m => m.classList.remove('selected'));
+                        method.classList.add('selected');
+                        paymentMethodInput.value = method.dataset.method;
+                    });
+                });
+
+                // Amount slider
+                const amountRange = document.getElementById('amountRange');
+                const amountValue = document.getElementById('amountValue');
+                const cashAmount = document.getElementById('cashAmount');
+                
+                amountRange.addEventListener('input', () => {
+                    const points = parseInt(amountRange.value);
+                    const cash = (points / 100).toFixed(2);
+                    amountValue.textContent = points;
+                    cashAmount.value = `৳${cash}`;
+                });
+
+                // Form submission
+                document.getElementById('withdrawForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    const method = paymentMethodInput.value;
+                    const account = document.getElementById('accountNumber').value;
+                    const points = parseInt(amountRange.value);
+                    
+                    if (!method) {
+                        this.showAlert('Payment Method Required', 'Please select a payment method', 'info');
+                        return;
+                    }
+                    
+                    if (!account.match(/^01[3-9][0-9]{8}$/)) {
+                        this.showAlert('Invalid Account', 'Please enter a valid Bangladeshi mobile number (01XXXXXXXXX)', 'info');
+                        return;
+                    }
+                    
+                    if (points > this.currentUser.points) {
+                        this.showAlert('Insufficient Points', `You only have ${this.currentUser.points} points`, 'info');
+                        return;
+                    }
+                    
+                    this.processWithdrawal(method, account, points);
+                });
+
+                // Success modal buttons
+                document.getElementById('goToDashboardBtn').addEventListener('click', () => {
+                    document.getElementById('successModal').style.display = 'none';
+                    this.pageHistory.pop();
+                    this.showDashboard();
+                });
+
+                // Close modal when clicking outside
+                document.getElementById('successModal').addEventListener('click', (e) => {
+                    if (e.target === document.getElementById('successModal')) {
+                        document.getElementById('successModal').style.display = 'none';
+                    }
+                });
+            }
+
+            processWithdrawal(method, account, points) {
+                this.currentUser.points -= points;
+                
+                const withdrawal = {
+                    id: 'WD' + Date.now() + Math.floor(Math.random() * 1000),
+                    date: new Date().toLocaleString(),
+                    method: method,
+                    account: account,
+                    points: points,
+                    cash: (points / 100).toFixed(2),
+                    status: 'pending'
+                };
+                
+                if (!this.currentUser.withdrawals) {
+                    this.currentUser.withdrawals = [];
+                }
+                this.currentUser.withdrawals.unshift(withdrawal);
+                
+                this.updateUser();
+                
+                const successMessage = document.getElementById('successMessage');
+                successMessage.innerHTML = `
+                    <p><strong>Transaction ID:</strong> ${withdrawal.id}</p>
+                    <p><strong>Amount:</strong> ৳${withdrawal.cash} (${points} points)</p>
+                    <p><strong>Method:</strong> ${method}</p>
+                    <p><strong>Account:</strong> ${account}</p>
+                    <p style="margin-top:10px; color:#4CAF50; font-weight:bold;">
+                        <i class="fas fa-check-circle"></i> Your request will be processed within 24 hours.
+                    </p>
+                `;
+                
+                document.getElementById('successModal').style.display = 'flex';
+            }
+
+            showSpinGame() {
+                this.currentPage = 'spin';
+                this.pageHistory.push('spin');
+                
+                document.getElementById('app').innerHTML = `
+                    <div class="spin-container">
+                        <div class="spin-header">
+                            <button class="back-btn" id="backToDashboard">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </button>
+                            <div class="points-display">
+                                <span class="coin-icon">🪙</span>
+                                <span id="spinUserPoints">${this.currentUser.points}</span> Points
+                            </div>
+                        </div>
+                        
+                        <div class="spin-info">
+                            <h3 style="color:#333; margin-bottom:10px;">🎯 Lucky Wheel</h3>
+                            <p style="color:#666;">Spin the wheel and win 10-100 points!</p>
+                            <div class="spin-stats">
+                                <div class="stat-box">
+                                    <h4>Spins Left</h4>
+                                    <p id="spinsLeft">${this.currentUser.spinsLeft || 50}</p>
+                                </div>
+                                <div class="stat-box">
+                                    <h4>Last Win</h4>
+                                    <p id="lastWin">${this.currentUser.lastSpinWin || 0} Pts</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="wheel-container">
+                            <div class="spin-pointer"></div>
+                            <div class="wheel" id="wheel"></div>
+                            <div class="wheel-center">SPIN</div>
+                        </div>
+                        
+                        <button class="spin-btn" id="startSpin" ${(this.currentUser.spinsLeft || 50) <= 0 ? 'disabled' : ''}>
+                            ${(this.currentUser.spinsLeft || 50) <= 0 ? 'No Spins Left' : 'SPIN NOW'}
+                        </button>
+                        
+                        <div class="spin-history">
+                            <h4 style="color:#333; margin-bottom:10px;">📜 Spin History</h4>
+                            <div id="spinHistoryList"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="alert-modal" id="spinResultModal">
+                        <div class="alert-content alert-success">
+                            <div class="alert-icon">
+                                <i class="fas fa-gift"></i>
+                            </div>
+                            <h3 id="spinResultTitle">Congratulations!</h3>
+                            <p id="spinResultMessage">You won 50 points!</p>
+                            <button class="alert-btn" id="collectSpinReward">Collect Reward</button>
+                        </div>
+                    </div>
+                `;
+
+                // Initialize wheel
+                const wheel = document.getElementById('wheel');
+                const colors = ['#FF6B6B', '#4ECDC4', '#FFD166', '#06D6A0', '#118AB2', '#EF476F', '#073B4C', '#7209B7'];
+                const prizes = [10, 20, 30, 40, 50, 60, 80, 100];
+                
+                wheel.innerHTML = '';
+                for (let i = 0; i < 8; i++) {
+                    const segment = document.createElement('div');
+                    segment.className = 'wheel-item';
+                    segment.style.setProperty('--i', i);
+                    segment.style.backgroundColor = colors[i];
+                    segment.style.transform = `rotate(${i * 45}deg)`;
+                    segment.innerHTML = `<div style="transform: rotate(45deg)">${prizes[i]}<br>Pts</div>`;
+                    wheel.appendChild(segment);
+                }
+
+                // Back button
+                document.getElementById('backToDashboard').addEventListener('click', () => {
+                    this.pageHistory.pop();
+                    this.showDashboard();
+                });
+
+                // Load spin history
+                this.loadSpinHistory();
+
+                // Spin button
+                document.getElementById('startSpin').addEventListener('click', () => {
+                    this.spinWheel();
+                });
+
+                // Collect reward button
+                document.getElementById('collectSpinReward').addEventListener('click', () => {
+                    document.getElementById('spinResultModal').style.display = 'none';
+                });
+
+                // Close modal when clicking outside
+                document.getElementById('spinResultModal').addEventListener('click', (e) => {
+                    if (e.target === document.getElementById('spinResultModal')) {
+                        document.getElementById('spinResultModal').style.display = 'none';
+                    }
+                });
+            }
+
+            spinWheel() {
+                const spinsLeft = this.currentUser.spinsLeft || 50;
+                if (spinsLeft <= 0) {
+                    this.showSpinResult('No Spins Left', 'You have used all your spins!', false);
+                    return;
+                }
+
+                const spinBtn = document.getElementById('startSpin');
+                spinBtn.disabled = true;
+                spinBtn.textContent = 'Spinning...';
+
+                const prize = Math.floor(Math.random() * 91) + 10;
+                const segmentIndex = Math.floor(prize / 12.5) - 1;
+                const rotation = 1800 + (segmentIndex * 45) + Math.floor(Math.random() * 45);
+                
+                const wheel = document.getElementById('wheel');
+                wheel.style.transform = `rotate(${rotation}deg)`;
+                
+                setTimeout(() => {
+                    this.currentUser.spinsLeft = (this.currentUser.spinsLeft || 50) - 1;
+                    this.currentUser.points += prize;
+                    this.currentUser.lastSpinWin = prize;
+                    
+                    const history = this.currentUser.spinHistory || [];
+                    history.unshift({
+                        date: new Date().toLocaleString(),
+                        points: prize
+                    });
+                    if (history.length > 10) history.pop();
+                    this.currentUser.spinHistory = history;
+                    
+                    this.updateUser();
+                    
+                    document.getElementById('spinsLeft').textContent = this.currentUser.spinsLeft;
+                    document.getElementById('lastWin').textContent = prize + ' Pts';
+                    document.getElementById('spinUserPoints').textContent = this.currentUser.points;
+                    
+                    if (this.currentUser.spinsLeft > 0) {
+                        spinBtn.disabled = false;
+                        spinBtn.textContent = 'SPIN NOW';
+                    } else {
+                        spinBtn.textContent = 'No Spins Left';
+                    }
+                    
+                    wheel.style.transition = 'none';
+                    wheel.style.transform = 'rotate(0deg)';
+                    setTimeout(() => {
+                        wheel.style.transition = 'transform 5s cubic-bezier(0.17, 0.67, 0.83, 0.67)';
+                    }, 10);
+                    
+                    this.showSpinResult('Congratulations!', `You won ${prize} points!`, true);
+                    this.loadSpinHistory();
+                }, 5000);
+            }
+
+            showSpinResult(title, message, success) {
+                const modal = document.getElementById('spinResultModal');
+                const content = modal.querySelector('.alert-content');
+                const icon = modal.querySelector('.alert-icon');
+                const titleEl = document.getElementById('spinResultTitle');
+                const messageEl = document.getElementById('spinResultMessage');
+                
+                titleEl.textContent = title;
+                messageEl.textContent = message;
+                
+                if (success) {
+                    content.className = 'alert-content alert-success';
+                    icon.innerHTML = '<i class="fas fa-gift"></i>';
+                } else {
+                    content.className = 'alert-content alert-info';
+                    icon.innerHTML = '<i class="fas fa-info-circle"></i>';
+                }
+                
+                modal.style.display = 'flex';
+            }
+
+            loadSpinHistory() {
+                const historyList = document.getElementById('spinHistoryList');
+                const history = this.currentUser.spinHistory || [];
+                
+                if (history.length === 0) {
+                    historyList.innerHTML = '<p style="color:#999; text-align:center;">No spin history yet</p>';
+                    return;
+                }
+                
+                historyList.innerHTML = '';
+                history.forEach((item, index) => {
+                    const historyItem = document.createElement('div');
+                    historyItem.className = 'history-item';
+                    historyItem.innerHTML = `
+                        <span>${index + 1}. ${item.date}</span>
+                        <span style="color:#4CAF50; font-weight:bold;">+${item.points} Pts</span>
+                    `;
+                    historyList.appendChild(historyItem);
+                });
+            }
+
+            showAlert(title, message, type = 'info') {
+                const alertModal = document.createElement('div');
+                alertModal.className = 'alert-modal';
+                alertModal.style.display = 'flex';
+                alertModal.innerHTML = `
+                    <div class="alert-content alert-${type}">
+                        <div class="alert-icon">
+                            ${type === 'success' ? '<i class="fas fa-check-circle"></i>' : 
+                              type === 'error' ? '<i class="fas fa-exclamation-circle"></i>' : 
+                              '<i class="fas fa-info-circle"></i>'}
+                        </div>
+                        <h3>${title}</h3>
+                        <p>${message}</p>
+                        <button class="alert-btn" onclick="this.parentElement.parentElement.style.display='none'">OK</button>
+                    </div>
+                `;
+                
+                document.body.appendChild(alertModal);
+                
+                alertModal.addEventListener('click', (e) => {
+                    if (e.target === alertModal) {
+                        alertModal.style.display = 'none';
+                    }
+                });
+            }
+
+            dailyCheckin() {
+                if (this.currentUser.lastCheckin === this.getTodayDate()) {
+                    this.showAlert('Already Checked In', 'You have already checked in today!', 'info');
+                    return;
+                }
+
+                this.currentUser.points += 50;
+                this.currentUser.lastCheckin = this.getTodayDate();
+                this.updateUser();
+
+                document.getElementById('userPoints').textContent = this.currentUser.points;
+                document.getElementById('checkinStatus').textContent = 'Already checked in today!';
+                document.getElementById('checkinBtn').disabled = true;
+                document.getElementById('checkinBtn').style.opacity = '0.5';
+                document.getElementById('checkinBtn').textContent = 'Already Checked In';
+
+                this.showAlert('Check-in Successful!', 'You earned 50 points!', 'success');
+            }
+
+            login() {
+                const email = document.getElementById('email').value.trim();
+                const password = document.getElementById('password').value;
+
+                const user = this.users.find(u => u.email === email && u.password === password);
+                
+                if (user) {
+                    this.currentUser = user;
+                    localStorage.setItem('earnmaster_current_user', JSON.stringify(user));
+                    this.showDashboard();
+                } else {
+                    this.showMessage('Invalid email or password', 'error');
+                }
+            }
+
+            signup() {
+                const name = document.getElementById('name').value.trim();
+                const gender = document.getElementById('gender').value;
+                const email = document.getElementById('email').value.trim();
+                const password = document.getElementById('password').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+
+                if (!gender) {
+                    this.showMessage('Please select your gender', 'error');
+                    return;
+                }
+
+                if (password !== confirmPassword) {
+                    this.showMessage('Passwords do not match', 'error');
+                    return;
+                }
+
+                if (password.length < 6) {
+                    this.showMessage('Password must be at least 6 characters', 'error');
+                    return;
+                }
+
+                if (this.users.find(u => u.email === email)) {
+                    this.showMessage('Email already registered', 'error');
+                    return;
+                }
+
+                // Set default avatar based on gender
+                const maleAvatars = [
+                    'https://api.dicebear.com/7.x/avataaars/svg?seed=John&hair=shortHair&hairColor=black',
+                    'https://api.dicebear.com/7.x/avataaars/svg?seed=Mike&hair=shortHair&hairColor=brown',
+                    'https://api.dicebear.com/7.x/avataaars/svg?seed=David&hair=shortHair&hairColor=blonde'
+                ];
+                
+                const femaleAvatars = [
+                    'https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah&hair=longHair&hairColor=black',
+                    'https://api.dicebear.com/7.x/avataaars/svg?seed=Emma&hair=longHair&hairColor=brown',
+                    'https://api.dicebear.com/7.x/avataaars/svg?seed=Lisa&hair=longHair&hairColor=blonde'
+                ];
+                
+                const avatars = gender === 'male' ? maleAvatars : femaleAvatars;
+                const randomAvatar = avatars[Math.floor(Math.random() * avatars.length)];
+
+                const newUser = {
+                    id: Date.now(),
+                    name: name,
+                    gender: gender,
+                    email: email,
+                    password: password,
+                    avatar: randomAvatar,
+                    points: 100,
+                    spinsLeft: 50,
+                    scratchCardsLeft: 50,
+                    todayAdsWatched: 0,
+                    lastCheckin: null,
+                    lastSpinWin: 0,
+                    lastScratchWin: 0,
+                    spinHistory: [],
+                    scratchHistory: [],
+                    adsHistory: [],
+                    withdrawals: [],
+                    referrals: [],
+                    referralBonusClaimed: false,
+                    telegramBonusClaimed: false,
+                    registrationDate: new Date().toISOString().split('T')[0]
+                };
+
+                this.users.push(newUser);
+                localStorage.setItem('earnmaster_users', JSON.stringify(this.users));
+
+                this.showMessage('Account created successfully! Please login.', 'success');
+                
+                setTimeout(() => {
+                    this.showLogin();
+                }, 2000);
+            }
+
+            logout() {
+                this.currentUser = null;
+                localStorage.removeItem('earnmaster_current_user');
+                this.showLogin();
+            }
+
+            updateUser() {
+                const index = this.users.findIndex(u => u.email === this.currentUser.email);
+                if (index !== -1) {
+                    this.users[index] = this.currentUser;
+                    localStorage.setItem('earnmaster_users', JSON.stringify(this.users));
+                    localStorage.setItem('earnmaster_current_user', JSON.stringify(this.currentUser));
+                }
+            }
+
+            getTodayDate() {
+                const now = new Date();
+                return now.toISOString().split('T')[0];
+            }
+
+            showDemoDashboard() {
+                this.currentUser = {
+                    name: 'Demo User',
+                    gender: 'male',
+                    email: 'demo@earnmaster.com',
+                    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Demo&hair=shortHair&hairColor=black',
+                    points: 100,
+                    spinsLeft: 50,
+                    scratchCardsLeft: 50,
+                    todayAdsWatched: 0,
+                    lastCheckin: null,
+                    lastSpinWin: 0,
+                    lastScratchWin: 0,
+                    spinHistory: [],
+                    scratchHistory: [],
+                    adsHistory: [],
+                    referrals: [],
+                    referralBonusClaimed: false,
+                    telegramBonusClaimed: false,
+                    registrationDate: new Date().toISOString().split('T')[0]
+                };
+                this.showDashboard();
+            }
+
+            showMessage(message, type) {
+                const element = document.getElementById(type + 'Message');
+                if (element) {
+                    element.textContent = message;
+                    element.style.display = 'block';
+                    setTimeout(() => {
+                        element.style.display = 'none';
+                    }, 3000);
+                }
+            }
+        }
+
+        // Initialize the app
+        const userManager = new UserManager();
+    </script>
+</body>
+</html>
